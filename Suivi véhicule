@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RDParis Fleet Manager</title>
+
+<style>
+:root {
+    --primary: #7b2cbf;
+    --gradient: linear-gradient(135deg,#7b2cbf,#9d4edd);
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text: #222;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0f1115;
+        --card: #1b1f27;
+        --text: #e8e8e8;
+    }
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Inter, Segoe UI, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* HEADER */
+header {
+    background: var(--gradient);
+    color: white;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+header h1 {
+    margin: 0;
+    font-weight: 600;
+}
+
+/* LAYOUT */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* SEARCH */
+.search {
+    margin-bottom: 20px;
+}
+
+.search input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    background: var(--card);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* TABLE */
+.card {
+    background: var(--card);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: rgba(0,0,0,0.05);
+    padding: 14px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+td {
+    padding: 14px;
+    text-align: center;
+    font-size: 14px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+tr:hover {
+    background: rgba(123,44,191,0.08);
+}
+
+/* BADGE */
+.badge {
+    background: var(--gradient);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+}
+
+/* FOOT INFO */
+.info {
+    margin-top: 20px;
+    display: grid;
+    gap: 15px;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+}
+
+.info-box {
+    background: var(--card);
+    padding: 18px;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🚗 RDParis Fleet Manager</h1>
+    <p>Suivi moderne des véhicules</p>
+</header>
+
+<div class="container">
+
+    <div class="search">
+        <input type="text" id="search" placeholder="🔎 Rechercher un véhicule...">
+    </div>
+
+    <div class="card">
+        <table id="table">
+            <thead>
+                <tr>
+                    <th>Marque</th>
+                    <th>Modèle</th>
+                    <th>Immat</th>
+                    <th>Kilométrage</th>
+                    <th>Prochaine révision</th>
+                    <th>Devis</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Dacia</td><td>Sandero</td><td>AQ-315-WW</td><td>125 250 km</td><td>140 000 km</td><td><span class="badge">110€ HT</span></td></tr>
+                <tr><td>Dacia</td><td>Sandero</td><td>BF-190-BY</td><td>158 529 km</td><td>170 000 km</td><td><span class="badge">110€ HT</span></td></tr>
+                <tr><td>Dacia</td><td>Sandero</td><td>AG-122-VL</td><td>118 000 km</td><td>130 000 km</td><td><span class="badge">110€ HT</span></td></tr>
+                <tr><td>Renault</td><td>Clio</td><td>BX-766-JD</td><td>235 000 km</td><td>250 000 km</td><td><span class="badge">110€ HT</span></td></tr>
+                <tr><td>Renault</td><td>Clio</td><td>CC-810-WY</td><td>87 000 km</td><td>100 000 km</td><td><span class="badge">110€ HT</span></td></tr>
+                <tr><td>Renault</td><td>Mégane</td><td>AN-791-SJ</td><td>215 000 km</td><td>230 000 km</td><td><span class="badge">110€ HT</span></td></tr>
+                <tr><td>Renault</td><td>Mégane</td><td>CP-891-AX</td><td>125 000 km</td><td>140 000 km</td><td><span class="badge">110€ HT</span></td></tr>
+                <tr><td>Peugeot</td><td>208</td><td>CP-834-SR</td><td>165 000 km</td><td>180 000 km</td><td><span class="badge">110€ HT</span></td></tr>
+                <tr><td>Peugeot</td><td>208</td><td>DF-281-LC</td><td>84 000 km</td><td>100 000 km</td><td><span class="badge">110€ HT</span></td></tr>
+                <tr><td>Peugeot</td><td>308</td><td>DB-602-PJ</td><td>175 000 km</td><td>190 000 km</td><td><span class="badge">110€ HT</span></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="info">
+        <div class="info-box">🔧 Révision tous les 15 000 km</div>
+        <div class="info-box">🛠 Main d'œuvre unique : 110€ HT</div>
+        <div class="info-box">📅 Contrôle technique : 2 ans</div>
+        <div class="info-box">🚘 Parc : Renault / Dacia / Peugeot</div>
+    </div>
+
+</div>
+
+<script>
+// Recherche en temps réel
+const input = document.getElementById("search");
+const rows = document.querySelectorAll("#table tbody tr");
+
+input.addEventListener("keyup", () => {
+    const value = input.value.toLowerCase();
+    rows.forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(value) ? "" : "none";
+    });
+});
+</script>
+
+</body>
+</html>
